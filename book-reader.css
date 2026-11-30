@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+  font-family: "Noto Sans Georgian", system-ui, sans-serif;
+  color: #172c25;
+  background: #edf0e9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.masthead { background: #153a30; color: #fffdf2; border-bottom: 4px solid #c1a473; }
+.masthead-inner {
+  max-width: 72rem;
+  margin: auto;
+  padding: 1.8rem clamp(1rem, 4vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+.author { margin: 0 0 .55rem; color: #e0cda7; }
+h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.75rem); line-height: 1.22; }
+.links { display: flex; flex-wrap: wrap; gap: .55rem; }
+.links a, button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.75rem;
+  border-radius: .45rem;
+  padding: .5rem .8rem;
+  font: inherit;
+  font-size: .9rem;
+}
+.links a { color: inherit; border: 1px solid #9aaf9f; text-decoration: none; }
+.links a:last-child { color: #17352b; background: #f2e4c7; border-color: #f2e4c7; }
+.links a:hover { text-decoration: underline; }
+main { max-width: 53rem; padding: 0 clamp(.5rem, 2vw, 1rem) 3rem; margin: auto; }
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(.35rem, 2vw, 1rem);
+  background: #edf0e9;
+  padding: .8rem 0;
+}
+button { border: 1px solid #829589; background: #fff; color: inherit; cursor: pointer; }
+button:hover:not(:disabled) { background: #dfe9e0; }
+button:disabled { opacity: .48; cursor: default; }
+form { display: flex; align-items: center; gap: .35rem; font-size: .9rem; }
+input {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #829589;
+  width: 3.15rem;
+  min-height: 2.75rem;
+  border-radius: .45rem;
+  text-align: center;
+  appearance: textfield;
+}
+input::-webkit-inner-spin-button { appearance: none; }
+:focus-visible { outline: 3px solid #ba7822; outline-offset: 3px; }
+.paper { background: white; box-shadow: 0 12px 36px #14271b1c; }
+.paper img { width: 100%; height: auto; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: pre-line; }
+@media (max-width: 360px) { .controls label { position: absolute; clip-path: inset(50%); } }
+.preview-note { margin: 1rem 0 .35rem; text-align: center; font-size: .95rem; }

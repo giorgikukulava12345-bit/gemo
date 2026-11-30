@@ -62,6 +62,7 @@ dialog{max-height:calc(100dvh - 2rem);overscroll-behavior:contain}
 
 .site-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;padding-top:1rem}
 .site-brand{display:flex;align-items:center;gap:.7rem;font-weight:700;text-decoration:none;min-height:44px}
+.books-link{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:auto;color:var(--accent);text-underline-offset:.25em;font-weight:600}
 .georgia-flag{width:42px;height:28px;border:1px solid #ddd;object-fit:contain;border-radius:2px}
 .language-switch{display:flex;flex-wrap:wrap;gap:.3rem;padding:.25rem;border:1px solid var(--line);border-radius:8px;background:#fff}
 .language-switch button{min-height:44px;padding:.35rem .65rem;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--muted);font:inherit;font-size:.875rem}
@@ -78,6 +79,7 @@ dialog{max-height:calc(100dvh - 2rem);overscroll-behavior:contain}
 <body>
 <header class="wrap site-header">
   <a class="site-brand" href="/" aria-label="გემოს რუკა"><img class="georgia-flag" src="georgia-flag.svg" alt="საქართველო" width="42" height="28"><span>გემოს რუკა</span></a>
+  <a class="books-link" href="/books.html">წიგნები</a>
   <nav class="language-switch" aria-label="საიტის ენა">
     <button type="button" data-lang="ka" lang="ka" aria-pressed="true">ქართული</button>
     <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
