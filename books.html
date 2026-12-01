@@ -5,30 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>წიგნები · გემოს რუკა</title>
   <style>
-    :root { color-scheme: light; --paper: #f8f7f4; --ink: #1c1917; --muted: #57534e; --accent: #9a3412; --line: #e7e5e4; }
+    :root { color-scheme: dark; --paper: #16181c; --panel: #202329; --ink: #f5f2ec; --muted: #b7b3ac; --accent: #f0c776; --line: #353941; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 "Noto Sans Georgian", "Segoe UI", sans-serif; }
-    header, main { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
-    header { padding-block: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
-    a { color: var(--accent); }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 "Noto Sans Georgian", "Segoe UI", sans-serif; }
+    header, main { width: min(82rem, calc(100% - clamp(1.5rem, 4vw, 4rem))); margin-inline: auto; }
+    header { padding-block: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; border-bottom: 1px solid var(--line); }
+    a { color: var(--accent); text-underline-offset: .25em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
-    nav a { text-underline-offset: .25em; }
-    main { padding-block: clamp(1rem, 5vw, 3rem) 4rem; }
-    h1, h2 { margin: 0; line-height: 1.3; font-family: "Noto Serif Georgian", Georgia, serif; }
-    h1 { margin-bottom: 1.5rem; font-size: clamp(2rem, 6vw, 3.25rem); text-align: center; }
-    h2 { max-width: 21ch; margin-inline: auto; font-size: clamp(1.9rem, 4.4vw, 3.5rem); text-wrap: balance; }
-    article { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 3.5rem); max-width: 60rem; margin-inline: auto; padding: clamp(1.25rem, 4vw, 3rem); border: 1px solid var(--line); border-radius: .9rem; background: white; }
-    article + article { margin-top: 1.25rem; }
-    img { display: block; width: 100%; height: auto; margin-inline: auto; border: 1px solid var(--line); border-radius: .3rem; box-shadow: 0 .7rem 1.6rem #1c19171a; }
-    .book-details { text-align: center; }
-    .author { font-size: clamp(1.1rem, 2.5vw, 1.45rem); }
-    p { margin: .55rem 0 0; }
+    main { padding-block: 1.5rem 4rem; }
+    h1 { margin: 0 0 1.25rem; font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.2; }
+    .library { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.75rem clamp(.75rem, 2vw, 1.5rem); }
+    @media (min-width: 40rem) { .library { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 55rem) { .library { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 67rem) { .library { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    summary { display: block; cursor: pointer; border-radius: .8rem; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .cover { position: relative; display: block; aspect-ratio: 2 / 3; }
+    .cover img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: .8rem; background: var(--panel); }
+    .format { position: absolute; inset: auto auto .55rem .55rem; padding: .1rem .48rem; border-radius: .4rem; background: #17191deb; color: #ffe0a1; font-size: .7rem; font-weight: 700; }
+    .caption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .4rem; padding-top: .6rem; }
+    .title { font-weight: 750; line-height: 1.35; overflow-wrap: anywhere; }
+    .author { grid-column: 1; margin-top: .3rem; color: var(--muted); font-size: .875rem; }
+    .caption::after { content: ""; grid-area: 1 / 2; align-self: start; width: .42rem; height: .42rem; margin: .32rem .15rem 0; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+    details[open] .caption::after { transform: translateY(.22rem) rotate(225deg); }
+    summary:hover .title, details[open] .title { color: var(--accent); }
+    .book-details { margin-top: .75rem; background: var(--panel); padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; font-size: .875rem; overflow-wrap: anywhere; }
+    .book-details p { margin: 0 0 .55rem; }
     .meta { color: var(--muted); }
-    .actions { display: flex; justify-content: center; gap: .7rem; flex-wrap: wrap; margin-top: 1.35rem; }
-    .actions a { padding: .55rem .85rem; border: 1px solid var(--line); border-radius: .4rem; text-decoration: none; font-weight: 600; }
-    .actions .primary { background: var(--accent); border-color: var(--accent); color: white; }
-    @media (max-width: 42rem) { article { grid-template-columns: 1fr; } img { max-width: 12rem; } }
+    .actions { display: grid; gap: .4rem; margin-top: .7rem; }
+    .actions a { display: block; padding: .5rem .35rem; border: 1px solid var(--line); border-radius: .4rem; text-align: center; text-decoration: none; font-weight: 650; }
+    .actions a:hover { text-decoration: underline; }
+    .actions .primary { background: var(--accent); border-color: var(--accent); color: #211807; }
   </style>
 </head>
 <body>
@@ -38,88 +46,108 @@
   </header>
   <main>
     <h1>წიგნები</h1>
-    <article>
-      <img src="travellers-notes-cover.png" width="295" height="437" alt="მოგზაურის ჩანაწერების ყდა">
-      <div class="book-details">
-        <h2>მოგზაურის ჩანაწერები</h2>
-        <p class="author">ჯუმბერ ლეჟავა</p>
-        <p class="meta">ქართული · 638 გვერდი</p>
-        <div class="actions">
-          <a class="primary" href="book-1-638.html">წაკითხვა</a>
-          <a href="book-1-638-text.pdf" download>PDF-ის ჩამოტვირთვა</a>
-        </div>
-      </div>
-    </article>
-    <article>
-      <img src="otaraant-kvrivi.jpg" width="300" height="450" loading="lazy" alt="„ოთარაანთ ქვრივი“ — წიგნის ყდა">
-      <div class="book-details">
-        <h2>ოთარაანთ ქვრივი</h2>
-        <p class="author">ილია ჭავჭავაძე</p>
-        <p class="meta">კლასიკა · რომანი</p>
-        <p class="meta">107 გვერდი · 1887 · 660.5 კბ</p>
-        <p>ოთარაანთ ქვრივისა და მისი ვაჟის, გიორგის, ამბავი ღირსებაზე, სიყვარულსა და იმ სოციალურ ზღვარზე, რომელიც ადამიანებს ერთმანეთისგან აშორებს.</p>
-        <div class="actions">
-          <a class="primary" href="otaraant-kvrivi.pdf" aria-label="„ოთარაანთ ქვრივი“ — წაკითხვა">წაკითხვა</a>
-          <a href="otaraant-kvrivi.pdf" download aria-label="„ოთარაანთ ქვრივი“ — PDF-ის ჩამოტვირთვა">PDF-ის ჩამოტვირთვა</a>
-        </div>
-      </div>
-    </article>
-    <article>
-      <img src="danashauli-da-sasjeli.jpg" width="300" height="450" loading="lazy" alt="„დანაშაული და სასჯელი“ — წიგნის ყდა">
-      <div class="book-details">
-        <h2>დანაშაული და სასჯელი</h2>
-        <p class="author">ფიოდორ დოსტოევსკი</p>
-        <p class="meta">კლასიკა · კულტურალური · რუსული ლიტერატურა</p>
-        <p class="meta">416 გვერდი · 2017 · 4.0 მბ</p>
-        <p>რასკოლნიკოვის დანაშაულს მოჰყვება შინაგანი ბრძოლა, რომელიც მას საკუთარი თეორიისა და პასუხისმგებლობის წინაშე აყენებს.</p>
-        <div class="actions">
-          <a class="primary" href="danashauli-da-sasjeli.pdf" aria-label="„დანაშაული და სასჯელი“ — წაკითხვა">წაკითხვა</a>
-          <a href="danashauli-da-sasjeli.pdf" download aria-label="„დანაშაული და სასჯელი“ — PDF-ის ჩამოტვირთვა">PDF-ის ჩამოტვირთვა</a>
-        </div>
-      </div>
-    </article>
-    <article>
-      <img src="me-bebia-iliko-da-ilarioni.jpg" width="300" height="450" loading="lazy" alt="„მე, ბებია, ილიკო და ილარიონი“ — წიგნის ყდა">
-      <div class="book-details">
-        <h2>მე, ბებია, ილიკო და ილარიონი</h2>
-        <p class="author">ნოდარ დუმბაძე</p>
-        <p class="meta">იუმორისტული · კლასიკა · კულტურალური</p>
-        <p class="meta">228 გვერდი · პალიტრა L · 1.6 მბ</p>
-        <p>ომის წლებში გურიის სოფელ ხიდისთავში ზურიკელა ბებიასთან იზრდება. მის აღზრდაში მეზობლები ილიკო და ილარიონიც მონაწილეობენ.</p>
-        <div class="actions">
-          <a class="primary" href="me-bebia-iliko-da-ilarioni.pdf" aria-label="„მე, ბებია, ილიკო და ილარიონი“ — წაკითხვა">წაკითხვა</a>
-          <a href="me-bebia-iliko-da-ilarioni.pdf" download aria-label="„მე, ბებია, ილიკო და ილარიონი“ — PDF-ის ჩამოტვირთვა">PDF-ის ჩამოტვირთვა</a>
-        </div>
-      </div>
-    </article>
-    <article>
-      <img src="mekanikuri-fortokhali.jpg" width="300" height="450" loading="lazy" alt="„მექანიკური ფორთოხალი“ — წიგნის ყდა">
-      <div class="book-details">
-        <h2>მექანიკური ფორთოხალი</h2>
-        <p class="author">ენტონი ბერჯესი</p>
-        <p class="meta">დისტოპია · კლასიკა · სამეცნიერო ფანტასტიკა</p>
-        <p class="meta">216 გვერდი · 2011 · პალიტრა L · 412.4 კბ</p>
-        <p>ახალგაზრდა ალექსი სახელმწიფო ექსპერიმენტში ხვდება, რომელიც მის ქცევას ცვლის და თავისუფალი არჩევანის საკითხს აყენებს.</p>
-        <div class="actions">
-          <a class="primary" href="mekanikuri-fortokhali.pdf" aria-label="„მექანიკური ფორთოხალი“ — წაკითხვა">წაკითხვა</a>
-          <a href="mekanikuri-fortokhali.pdf" download aria-label="„მექანიკური ფორთოხალი“ — PDF-ის ჩამოტვირთვა">PDF-ის ჩამოტვირთვა</a>
-        </div>
-      </div>
-    </article>
-    <article>
-      <img src="mglis-biliki.jpg" width="300" height="450" loading="lazy" alt="„მგლის ბილიკი“ — წიგნის ყდა">
-      <div class="book-details">
-        <h2>მგლის ბილიკი</h2>
-        <p class="author">ალექსანდრე იასაღაშვილი</p>
-        <p class="meta">დეტექტივი</p>
-        <p class="meta">412 გვერდი · საბჭოთა საქართველო · 1.7 მბ</p>
-        <p>დეტექტიური ამბავი ჩაძინებულ ქალაქში იწყება, სადაც ცარიელ ქუჩას მორიგე მილიციელი დარაჯობს.</p>
-        <div class="actions">
-          <a class="primary" href="mglis-biliki.pdf" aria-label="„მგლის ბილიკი“ — წაკითხვა">წაკითხვა</a>
-          <a href="mglis-biliki.pdf" download aria-label="„მგლის ბილიკი“ — PDF-ის ჩამოტვირთვა">PDF-ის ჩამოტვირთვა</a>
-        </div>
-      </div>
-    </article>
+    <div class="library">
+      <article>
+        <details>
+          <summary>
+            <span class="cover"><img src="travellers-notes-cover.png" width="295" height="437" alt=""><span class="format">PDF</span></span>
+            <span class="caption"><span class="title">მოგზაურის ჩანაწერები</span><span class="author">ჯუმბერ ლეჟავა</span></span>
+          </summary>
+          <div class="book-details">
+            <p class="meta">ქართული · 638 გვერდი</p>
+            <div class="actions">
+              <a class="primary" href="book-1-638.html">წაკითხვა</a>
+              <a href="book-1-638-text.pdf" download>PDF-ის ჩამოტვირთვა</a>
+            </div>
+          </div>
+        </details>
+      </article>
+      <article>
+        <details>
+          <summary>
+            <span class="cover"><img src="otaraant-kvrivi.jpg" width="300" height="450" loading="lazy" alt=""><span class="format">PDF</span></span>
+            <span class="caption"><span class="title">ოთარაანთ ქვრივი</span><span class="author">ილია ჭავჭავაძე</span></span>
+          </summary>
+          <div class="book-details">
+            <p class="meta">კლასიკა · რომანი</p>
+            <p class="meta">107 გვერდი · 1887 · 660.5 კბ</p>
+            <p>ოთარაანთ ქვრივისა და მისი ვაჟის, გიორგის, ამბავი ღირსებაზე, სიყვარულსა და იმ სოციალურ ზღვარზე, რომელიც ადამიანებს ერთმანეთისგან აშორებს.</p>
+            <div class="actions">
+              <a class="primary" href="otaraant-kvrivi.pdf" aria-label="„ოთარაანთ ქვრივი“ — წაკითხვა">წაკითხვა</a>
+              <a href="otaraant-kvrivi.pdf" download aria-label="„ოთარაანთ ქვრივი“ — PDF-ის ჩამოტვირთვა">PDF-ის ჩამოტვირთვა</a>
+            </div>
+          </div>
+        </details>
+      </article>
+      <article>
+        <details>
+          <summary>
+            <span class="cover"><img src="danashauli-da-sasjeli.jpg" width="300" height="450" loading="lazy" alt=""><span class="format">PDF</span></span>
+            <span class="caption"><span class="title">დანაშაული და სასჯელი</span><span class="author">ფიოდორ დოსტოევსკი</span></span>
+          </summary>
+          <div class="book-details">
+            <p class="meta">კლასიკა · კულტურალური · რუსული ლიტერატურა</p>
+            <p class="meta">416 გვერდი · 2017 · 4.0 მბ</p>
+            <p>რასკოლნიკოვის დანაშაულს მოჰყვება შინაგანი ბრძოლა, რომელიც მას საკუთარი თეორიისა და პასუხისმგებლობის წინაშე აყენებს.</p>
+            <div class="actions">
+              <a class="primary" href="danashauli-da-sasjeli.pdf" aria-label="„დანაშაული და სასჯელი“ — წაკითხვა">წაკითხვა</a>
+              <a href="danashauli-da-sasjeli.pdf" download aria-label="„დანაშაული და სასჯელი“ — PDF-ის ჩამოტვირთვა">PDF-ის ჩამოტვირთვა</a>
+            </div>
+          </div>
+        </details>
+      </article>
+      <article>
+        <details>
+          <summary>
+            <span class="cover"><img src="me-bebia-iliko-da-ilarioni.jpg" width="300" height="450" loading="lazy" alt=""><span class="format">PDF</span></span>
+            <span class="caption"><span class="title">მე, ბებია, ილიკო და ილარიონი</span><span class="author">ნოდარ დუმბაძე</span></span>
+          </summary>
+          <div class="book-details">
+            <p class="meta">იუმორისტული · კლასიკა · კულტურალური</p>
+            <p class="meta">228 გვერდი · პალიტრა L · 1.6 მბ</p>
+            <p>ომის წლებში გურიის სოფელ ხიდისთავში ზურიკელა ბებიასთან იზრდება. მის აღზრდაში მეზობლები ილიკო და ილარიონიც მონაწილეობენ.</p>
+            <div class="actions">
+              <a class="primary" href="me-bebia-iliko-da-ilarioni.pdf" aria-label="„მე, ბებია, ილიკო და ილარიონი“ — წაკითხვა">წაკითხვა</a>
+              <a href="me-bebia-iliko-da-ilarioni.pdf" download aria-label="„მე, ბებია, ილიკო და ილარიონი“ — PDF-ის ჩამოტვირთვა">PDF-ის ჩამოტვირთვა</a>
+            </div>
+          </div>
+        </details>
+      </article>
+      <article>
+        <details>
+          <summary>
+            <span class="cover"><img src="mekanikuri-fortokhali.jpg" width="300" height="450" loading="lazy" alt=""><span class="format">PDF</span></span>
+            <span class="caption"><span class="title">მექანიკური ფორთოხალი</span><span class="author">ენტონი ბერჯესი</span></span>
+          </summary>
+          <div class="book-details">
+            <p class="meta">დისტოპია · კლასიკა · სამეცნიერო ფანტასტიკა</p>
+            <p class="meta">216 გვერდი · 2011 · პალიტრა L · 412.4 კბ</p>
+            <p>ახალგაზრდა ალექსი სახელმწიფო ექსპერიმენტში ხვდება, რომელიც მის ქცევას ცვლის და თავისუფალი არჩევანის საკითხს აყენებს.</p>
+            <div class="actions">
+              <a class="primary" href="mekanikuri-fortokhali.pdf" aria-label="„მექანიკური ფორთოხალი“ — წაკითხვა">წაკითხვა</a>
+              <a href="mekanikuri-fortokhali.pdf" download aria-label="„მექანიკური ფორთოხალი“ — PDF-ის ჩამოტვირთვა">PDF-ის ჩამოტვირთვა</a>
+            </div>
+          </div>
+        </details>
+      </article>
+      <article>
+        <details>
+          <summary>
+            <span class="cover"><img src="mglis-biliki.jpg" width="300" height="450" loading="lazy" alt=""><span class="format">PDF</span></span>
+            <span class="caption"><span class="title">მგლის ბილიკი</span><span class="author">ალექსანდრე იასაღაშვილი</span></span>
+          </summary>
+          <div class="book-details">
+            <p class="meta">დეტექტივი</p>
+            <p class="meta">412 გვერდი · საბჭოთა საქართველო · 1.7 მბ</p>
+            <p>დეტექტიური ამბავი ჩაძინებულ ქალაქში იწყება, სადაც ცარიელ ქუჩას მორიგე მილიციელი დარაჯობს.</p>
+            <div class="actions">
+              <a class="primary" href="mglis-biliki.pdf" aria-label="„მგლის ბილიკი“ — წაკითხვა">წაკითხვა</a>
+              <a href="mglis-biliki.pdf" download aria-label="„მგლის ბილიკი“ — PDF-ის ჩამოტვირთვა">PDF-ის ჩამოტვირთვა</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    </div>
   </main>
 </body>
 </html>
